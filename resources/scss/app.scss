@@ -1,7 +1,231 @@
-// Импортируем Bootstrap
-@import '~bootstrap/scss/bootstrap';
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins";
 
-// кастомные стили
-body {
-    font-family: 'Arial', sans-serif;
+// ===== КОНФИГУРАЦИЯ =====
+// Импортирую Bootstrap
+@import "~bootstrap/scss/bootstrap";
+
+// Кастомные переменные
+$primary: #264653;
+$secondary: #2a9d8f;
+$accent: #e9c46a;
+$light: #f8f9fa;
+$dark: #212529;
+$button-color: #07f;
+
+// Переопределяю переменные Bootstrap
+$theme-colors: (
+  "primary": $primary,
+  "secondary": $secondary,
+  "success": $secondary,
+  "info": $accent,
+  "warning": lighten($accent, 10%),
+  "danger": #e76f51,
+  "light": $light,
+  "dark": $dark
+);
+
+// Кастомные брейкпоинты
+$custom-breakpoints: (
+  xxs: 0, xs: 375px, sm: 576px, md: 768px, 
+  lg: 992px, xl: 1200px, xxl: 1400px, wide: 1500px
+);
+
+$grid-breakpoints: map-merge($grid-breakpoints, $custom-breakpoints);
+$container-max-widths: (
+  sm: 540px, md: 720px, lg: 960px, 
+  xl: 1140px, xxl: 1320px, wide: 1500px
+);
+
+// ===== MIXINS И ФУНКЦИИ =====
+// Миксин для transition
+@mixin transition-all($time: 0.3s) {
+  transition: all $time ease;
+}
+
+// Миксин для hover-эффектов
+@mixin hover-lift {
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+}
+
+// ===== АНИМАЦИИ =====
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+// ===== КОМПОНЕНТЫ =====
+// Навбар
+.custom-navbar {
+  background-color: rgba($primary, 0.1) !important;
+  border: 1px solid rgba($primary, 0.2);
+  
+  .navbar-brand {
+    color: $button-color !important;
+    font-weight: bold;
+    
+    img { border-radius: 4px; }
+  }
+}
+
+// Карточки альбомов
+.album-card {
+  border: 1px solid rgba($primary, 0.1);
+  @include transition-all;
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  }
+}
+
+// Цикл для цветов карточек
+@for $i from 1 through 5 {
+  $hue-adjust: ($i - 1) * 15;
+  $card-bg: adjust-hue($primary, $hue-adjust);
+  
+  .row > .col:nth-child(#{$i}) .album-card,
+  .row > [class*="col-"]:nth-child(#{$i}) .album-card {
+    .card-header {
+      background-color: lighten($card-bg, 40%);
+      border-bottom: 1px solid rgba($card-bg, 0.2);
+      color: $dark;
+    }
+    
+    .card-body {
+      background-color: lighten($card-bg, 45%);
+    }
+  }
+}
+
+// Футер
+.footer-custom {
+  border-top: 1px solid #e0e0e0;
+  margin-top: 40px;
+  background-color: $light;
+  
+  .social-icon {
+    @include transition-all;
+    
+    &:hover {
+      transform: scale(1.1);
+      opacity: 0.8;
+    }
+    
+    img { border-radius: 4px; }
+  }
+}
+
+// Модальные окна
+.modal-content {
+  border: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  
+  .modal-header {
+    background-color: lighten($primary, 60%);
+    border-bottom: 1px solid rgba($primary, 0.1);
+  }
+}
+
+// Popover'ы
+.popover-trigger {
+  border-bottom: 1px dashed $primary;
+  cursor: help;
+  padding: 0 2px;
+  border-radius: 2px;
+  @include transition-all(0.2s);
+  
+  &:hover {
+    background-color: rgba($primary, 0.1);
+    border-bottom-color: $secondary;
+    color: darken($primary, 10%);
+  }
+}
+
+// Кнопки в модальных окнах
+.modal-body {
+  .btn-info, .btn-warning {
+    font-size: 0.9rem;
+    padding: 0.4rem 0.8rem;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+    @include hover-lift;
+  }
+}
+
+// Спиннер загрузки
+.loading-spinner {
+  border: 2px solid #f3f3f3;
+  border-radius: 50%;
+  border-top: 2px solid $primary;
+  animation: spin 1s linear infinite;
+  
+  &.spinner-small {
+    width: 16px;
+    height: 16px;
+  }
+  
+  &.spinner-large {
+    width: 32px;
+    height: 32px;
+    border-width: 3px;
+  }
+}
+
+// Toast
+.toast {
+  border: 1px solid rgba($primary, 0.2);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  
+  .toast-header {
+    background-color: lighten($primary, 55%);
+    border-bottom: 1px solid rgba($primary, 0.1);
+  }
+}
+
+// ===== АДАПТИВНОСТЬ =====
+// Мобильные устройства
+@include media-breakpoint-down(sm) {
+  .modal-body .btn-info,
+  .modal-body .btn-warning {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+}
+
+@include media-breakpoint-only(xs) {
+  .navbar-brand span { font-size: 0.9rem; }
+  .album-card .btn { font-size: 0.8rem; }
+}
+
+// Планшеты
+@include media-breakpoint-only(sm) {
+  .container { padding: 0 15px; }
+}
+
+@include media-breakpoint-only(md) {
+  .album-card { margin-bottom: 1.5rem; }
+}
+
+// Десктоп
+@include media-breakpoint-only(lg) {
+  .cards-container { padding: 0 20px; }
+}
+
+@include media-breakpoint-only(xl) {
+  .container { max-width: 1140px; }
+}
+
+@include media-breakpoint-only(xxl) {
+  .container { max-width: 1320px; }
+}
+
+@include media-breakpoint-only(wide) {
+  .container { max-width: 1500px; }
+  .album-card .card-img-top { height: 350px; }
 }

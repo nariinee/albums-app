@@ -1,0 +1,12 @@
+.btn-custom {
+    background: linear-gradient(45deg, $primary, darken($primary, 10%));
+    border: none;
+    border-radius: 25px;
+    padding: 10px 30px;
+    color: white;
+    font-weight: bold;
+    
+    &:hover {
+        background: linear-gradient(45deg, darken($primary, 10%), darken($primary, 20%));
+    }
+}
