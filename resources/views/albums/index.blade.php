@@ -11,7 +11,7 @@
     </a>
 </div>
 
-<!-- Сетка Bootstrap -->
+
 <div class="row g-4">
     @forelse($albums as $album)
     <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-3">
